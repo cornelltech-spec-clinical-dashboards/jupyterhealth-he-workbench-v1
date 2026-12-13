@@ -118,6 +118,8 @@ patient_report.html       ← standalone (no extends; print-only page)
 ---
 
 ## ━━ OPEN ━━
+
+> **2026-11-17: this repo is frozen as v1** (GitHub: `dicristea/jupyterhealth-he-workbench-v1`, renamed 2026-11-11; live at https://jupyterhealth-clinical-workbench.onrender.com; the first version, built by Albina Krasykova, is at https://oura-clinical-dashboard.onrender.com). Current project state lives in `../HANDOFF-dashboard-2026-11-17.md` and the dashboard repo's `CLAUDE.md`. Its care-timeline / clinical-history layout was ported into the dashboard's Clinical snapshot panel. Everything below is the state as of spring 2026.
 *Current session results, known bugs, and next tasks. Update this section at the end of every session.*
 
 ### Last Session — 2026-05-07 (session 4 — Dr. Buckholz presentation prep)
@@ -179,6 +181,23 @@ patient_report.html       ← standalone (no extends; print-only page)
 - `052eded` — session 4 features (large)
 - `c290d09` — cohort bands + patient nav tab
 - `25937dc` — flagged markers, rolling mean, stats table, CSV export
+
+### Last Session — 2026-10-06 (session 6, branch `claude/eloquent-fermi-ribg11`)
+
+**Real de-identified data explored** (`../de-identified data/De-identified Data for Adam Sept 22 2026.rds`, outside the repo):
+- `notebooks/deid_oura_data_exploration.py` (jupytext, from Claude Cowork) adapted to the real file and run end to end. `.rds` is read through `Rscript` + `haven` (pyreadr can't read labelled or list columns); the CSV cache and outputs go to `../exploration_outputs/` (outside the repo). The executed `.ipynb` is gitignored.
+- Key facts: **no sleep-stage columns, no calendar dates** (only `days_since_start`, 1–180), no labs or temperature. `class_5_min` is Oura **activity** class (starts 04:00 local, verified empirically). The notebook derives a **night rest bout** sleep proxy from it (Step 8b).
+- Most workbench parameters don't exist in the real data, which led to the simpler dashboard.
+- Local env: added `matplotlib`, `scipy`, `pyreadr`, `jupytext`, `jupyter-ai` to `.venv` (not to requirements.txt).
+
+- **Oct 14:** added `notebooks/he_trajectories_phenotypes.py` (trajectories by baseline group, per-person slopes, candidate change points, k-means phenotypes, and notes on why event dates are missing and where to get them). Hardened `.gitignore` (`*.rds`, data folders, `exploration_outputs/`, `*.chat`). **The repo is public.**
+- **Sister app (superseded names):** `../he-clinician-dashboard`, then `../clinician-ehr-wearable-dashboard`, now `../ehr-wearable-dashboard-patient-data`. Simplified clinician view with Patients, Cohort and Notebooks tabs. This repo stays as the research prototype.
+
+- **Oct 14 (later):** added the **EHR Launch** tab (`/ehr`): SMART on FHIR EHR launch with PKCE (`/ehr/launch`, `/ehr/callback`), MRN matching (`synthetic_mrn()` → `JH-PT1042`, system `https://jupyterhealth.org/fhir/identifier/mrn`), `/ehr/simulate`, and `/ehr/fhir-bundle.json` (synthetic Patients to upload via Medplum → Batch). New template `templates/ehr_launch.html`. Synthetic badge on the patient subbar and roster via the `is_synthetic()` context processor. `app.secret_key` is now set (from `FLASK_SECRET_KEY`, or random per process). Added `openpyxl` to `requirements.txt`: without it the Excel demo patients silently failed to load (10 vs. 13 patients).
+- Sister app renamed: **`../clinician-ehr-wearable-dashboard`** (private GitHub repo). The old `../he-clinician-dashboard` folder was deleted.
+- **Nov 10:** sister app split in two. Private working repo (study data stays outside it): folder `../ehr-wearable-dashboard-patient-data`, GitHub `dicristea/ehr-wearable-dashboard-patient-data` (renamed from `clinician-ehr-wearable-dashboard`). Public synthetic-only copy: folder `../ehr-wearable-he-dashboard`, GitHub `dicristea/ehr-wearable-he-dashboard`, a single-commit snapshot of the private `main` minus `CLAUDE.md`, deployed to Render in `HE_PUBLIC_DEMO=1` mode.
+
+**Not committed yet:** edits to both notebook `.py` files, `.gitignore`, `requirements.txt`, `app.py`, `templates/` (base, base_layout, dashboard, ehr_launch), and this file. `docs/deid-data-vs-workbench.md` (group-level study results) was kept out of `main` on purpose.
 
 ### Known Bugs
 | Bug | Impact | Status |
