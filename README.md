@@ -1,6 +1,6 @@
 # JupyterHealth Clinical Workbench (v1, Spring 2026)
 
-> **Frozen prototype.** This was the Spring 2026 research workbench for Dr. Adam Buckholz's hepatic encephalopathy (HE) Oura study. It runs on older synthetic data. Active work moved to the [HE Clinician Dashboard](https://github.com/dicristea/jupyterhealth-he-dashboard), whose data matches the study's de-identified export. Keep this repo for its ideas: ML lab, SHAP, AI assistant, care timeline.
+> **Frozen prototype.** This was the Spring 2026 research workbench for Dr. Adam Buckholz's hepatic encephalopathy (HE) Oura study. It runs on older synthetic data. Active work moved to the [HE Clinician Dashboard](https://github.com/cornelltech-spec-clinical-dashboards/jupyterhealth-he-dashboard), whose data matches the study's de-identified export. Keep this repo for its ideas: ML lab, SHAP, AI assistant, care timeline.
 
 ## Links
 
@@ -8,7 +8,7 @@
 |---|---|
 | This workbench, live (Spring 2026) | <https://jupyterhealth-clinical-workbench.onrender.com> |
 | First version, built by Albina Krasykova | <https://oura-clinical-dashboard.onrender.com> · code: [AlbinaKrasykova/oura-clinical-dashboard](https://github.com/AlbinaKrasykova/oura-clinical-dashboard) |
-| Current dashboard (Fall 2026) | [live demo](https://he-dashboard-synthetic-demo.onrender.com) · [code](https://github.com/dicristea/jupyterhealth-he-dashboard) |
+| Current dashboard (Fall 2026) | [live demo](https://he-dashboard-synthetic-demo.onrender.com) · [code](https://github.com/cornelltech-spec-clinical-dashboards/jupyterhealth-he-dashboard) |
 
 History: this repo is a fork of Albina's `oura-clinical-dashboard`. It was renamed from `oura-clinical-workbench` on 2026-11-11, and old links redirect here. The free Render plan sleeps when idle, so the first visit takes about a minute.
 
@@ -26,7 +26,7 @@ All patients in the app are synthetic.
 ## Run it locally
 
 ```bash
-git clone https://github.com/dicristea/jupyterhealth-he-workbench-v1.git && cd jupyterhealth-he-workbench-v1
+git clone https://github.com/cornelltech-spec-clinical-dashboards/jupyterhealth-he-workbench-v1.git && cd jupyterhealth-he-workbench-v1
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python app.py        # http://localhost:5000

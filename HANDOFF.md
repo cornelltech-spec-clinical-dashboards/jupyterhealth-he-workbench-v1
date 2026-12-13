@@ -119,7 +119,7 @@ patient_report.html       ← standalone (no extends; print-only page)
 
 ## ━━ OPEN ━━
 
-> **2026-11-17: this repo is frozen as v1** (GitHub: `dicristea/jupyterhealth-he-workbench-v1`, renamed 2026-11-11; live at https://jupyterhealth-clinical-workbench.onrender.com; the first version, built by Albina Krasykova, is at https://oura-clinical-dashboard.onrender.com). Current project state lives in `../HANDOFF-dashboard-2026-11-17.md` and the dashboard repo's `CLAUDE.md`. Its care-timeline / clinical-history layout was ported into the dashboard's Clinical snapshot panel. Everything below is the state as of spring 2026.
+> **2026-11-17: this repo is frozen as v1** (GitHub: `cornelltech-spec-clinical-dashboards/jupyterhealth-he-workbench-v1`, renamed 2026-11-11, moved to the org 2026-12-13; live at https://jupyterhealth-clinical-workbench.onrender.com; the first version, built by Albina Krasykova, is at https://oura-clinical-dashboard.onrender.com). Current project state lives in `../HANDOFF-dashboard-2026-11-17.md` and the dashboard repo's `CLAUDE.md`. Its care-timeline / clinical-history layout was ported into the dashboard's Clinical snapshot panel. Everything below is the state as of spring 2026.
 *Current session results, known bugs, and next tasks. Update this section at the end of every session.*
 
 ### Last Session — 2026-05-07 (session 4 — Dr. Buckholz presentation prep)
